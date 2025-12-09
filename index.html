@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rock • Paper • Scissors</title>
+
+  <!-- Linking the CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <main class="game-card" role="main">
+      <div class="header">
+        <div class="title">
+          <h1>Rock • Paper • Scissors</h1>
+          <p>Choose your weapon — best of 3</p>
+        </div>
+
+        <div class="scoreboard" aria-live="polite">
+          <div class="label">SCORE</div>
+          <div class="value" id="score">0</div>
+        </div>
+      </div>
+
+      <section class="arena" aria-label="Game arena">
+        <div class="result-bar" id="resultBar">
+          <div class="result-text" id="resultText">Pick an option to start</div>
+          <div class="controls">
+            <button class="btn" id="resetBtn">Reset</button>
+            <button class="btn primary" id="playBot">Play vs Bot</button>
+          </div>
+        </div>
+
+        <div class="choices" role="list" aria-label="choices">
+          <div class="choice" role="button" tabindex="0" data-choice="rock">
+            <div class="emoji">✊</div>
+            <div class="label">Rock</div>
+          </div>
+
+          <div class="choice" role="button" tabindex="0" data-choice="paper">
+            <div class="emoji">✋</div>
+            <div class="label">Paper</div>
+          </div>
+
+          <div class="choice" role="button" tabindex="0" data-choice="scissors">
+            <div class="emoji">✌️</div>
+            <div class="label">Scissors</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side-card">
+      <h3 class="section-title">Rules</h3>
+      <div class="rules">
+        <p><strong>Rock</strong> beats Scissors. <strong>Scissors</strong> beats Paper. <strong>Paper</strong> beats Rock.</p>
+        <p class="muted">Click <em>Play vs Bot</em> to let the computer choose. Use <em>Reset</em> to clear score.</p>
+      </div>
+
+      <h3 class="section-title" style="margin-top:14px">Recent rounds</h3>
+      <div class="history" id="history">
+        <div class="hist-item muted">No rounds yet</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Linking the JS file -->
+  <script src="script.js"></script>
+</body>
+</html>

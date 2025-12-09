@@ -1,0 +1,238 @@
+:root{
+  --bg1: #0f172a; /* dark navy */
+  --bg2: #0b1220;
+  --card: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.03);
+  --accent: #7ce7c5;
+  --muted: rgba(255,255,255,0.6);
+  --radius: 18px;
+  --shadow: 0 10px 40px rgba(2,6,23,0.6);
+  --max-width: 1100px;
+}
+
+/* Reset / base */
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #eef2ff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Background */
+  background: radial-gradient(600px 600px at 10% 10%, rgba(124,226,197,0.04), transparent),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+
+  /* DO NOT vertically center entire page — move content downward instead so it never hides behind browser UI */
+  display: block;
+
+  /* Respect device notch / safe-area and add extra padding so header never gets hidden */
+  padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+  padding-left: 20px;
+  padding-right: 20px;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+}
+
+/* Page container */
+.container{
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;            /* center horizontally */
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: start;
+  /* small downward nudge to separate from top padding visually */
+  margin-top: 5px;
+}
+
+/* Cards */
+.game-card, .side-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+/* Header + scoreboard */
+.header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.title h1{ margin: 0; font-size: 20px; font-weight: 600; letter-spacing: 0.2px; }
+.title p{ margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Scoreboard */
+.scoreboard{
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  text-align: center;
+  min-width: 84px;
+}
+.scoreboard .label{ font-size: 12px; color: var(--muted); }
+.scoreboard .value{ font-size: 22px; font-weight: 700; margin-top: 4px; }
+
+/* Arena & choices */
+.arena{
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 16px;
+  /* allow content to expand naturally */
+  min-height: 0;
+}
+
+.result-bar{
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--glass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.result-text{ font-weight: 600; font-size: 16px; }
+
+/* Controls */
+.controls{ display: flex; gap: 10px; align-items: center; }
+.btn{
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.primary{
+  background: linear-gradient(90deg, var(--accent), #6fd7ff);
+  color: #04211b;
+  border: none;
+}
+#resetBtn {
+  transition: background 0.2s ease, border 0.2s ease, transform 0.2s ease;
+}
+
+#resetBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 10px rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+}
+
+
+/* Choice tiles — slightly smaller to fit header in viewport */
+.choices{
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10px 0 6px;
+}
+.choice{
+  width: 96px;
+  height: 96px;
+  border-radius: 18px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.35);
+}
+.choice:hover{ transform: translateY(-6px); }
+.choice.selected{ outline: 3px solid rgba(124,226,197,0.16); transform: scale(1.04); }
+
+.emoji{ font-size: 34px; line-height:1; margin-bottom: 8px; }
+.choice .label{ font-size: 14px; color: var(--muted); }
+
+/* Sidebar: rules + history */
+.side-card{
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* compact rules + internal scrolling if content grows */
+.section-title{ font-size: 16px; margin: 0; font-weight: 700; }
+.rules{
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Make the rules/history area constrained so it doesn't push the whole page down */
+.side-card .rules {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 6px; /* make room for scrollbar */
+}
+
+/* History list */
+.history{
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+.history .hist-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.02);
+  font-size: 13px;
+}
+.history{
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+/* Muted helper */
+.muted{ color: var(--muted); }
+
+/* Slightly smaller overall text on narrow viewports */
+@media (max-width: 980px){
+  :root{ --max-width: 900px; }
+  .container{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .side-card{
+    order: 2;
+    padding: 18px;
+  }
+  .game-card{
+    order: 1;
+    padding: 20px;
+  }
+  .title h1{ font-size: 18px; }
+  .result-text{ font-size: 15px; }
+  .choices{ gap: 12px; }
+  .choice{ width: 92px; height: 92px; }
+  .emoji{ font-size: 30px; }
+}
+
+/* Very small screens (phones) - compress further */
+@media (max-width: 420px){
+  body{ padding-top: calc(env(safe-area-inset-top, 0px) + 48px); }
+  .choice{ width: 84px; height: 84px; border-radius: 14px; }
+  .emoji{ font-size: 26px; }
+  .title h1{ font-size: 17px; }
+  .scoreboard .value{ font-size: 20px; }
+  .side-card .rules{ max-height: 180px; }
+}
